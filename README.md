@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sabbir Ahmed — Portfolio
 
-## Getting Started
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide. Built as a fully static site (`out/`).
 
-First, run the development server:
+## Edit content
+All text, links, publications, experience, projects and skills live in **`src/data/portfolio.ts`**.
+Search that file for `TODO` to fill in LinkedIn, Google Scholar, paper URL, repo and demo links.
+Links that are still `#TODO…` are shown greyed out as "coming soon" until a real URL is pasted.
 
+- CV: replace `public/Resume_SABBIR_AHMED.pdf` (keep the file name).
+- Social preview image: `src/app/opengraph-image.png` (1200×630). Favicon: `src/app/icon.svg`.
+
+## Develop
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export → out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+- **Vercel:** import the repo; no settings needed.
+- **GitHub Pages:** push to `main` and set *Settings → Pages → Source* to **GitHub Actions**.
+  `.github/workflows/deploy.yml` builds with the right base path (`/<repo>`) automatically.
+- Optional env vars: `NEXT_PUBLIC_SITE_URL` (canonical/OpenGraph URL), `NEXT_PUBLIC_BASE_PATH`.
