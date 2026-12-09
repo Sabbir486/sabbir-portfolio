@@ -1,5 +1,5 @@
 import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
+import { Education, Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
@@ -13,8 +13,9 @@ export default function Home() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Research />
+        <Education />
         <Experience />
+        <Research />
         <Projects />
         <Skills />
         <Contact />

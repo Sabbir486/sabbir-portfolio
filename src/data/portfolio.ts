@@ -46,6 +46,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
+  location: string;
   current?: boolean;
   points: string[];
 }
@@ -105,6 +106,8 @@ export const profile = {
   location: "Dhaka, Bangladesh",
   /** Served from /public. Replace the placeholder PDF with the real CV (same file name). */
   cvPath: "/Resume_SABBIR_AHMED.pdf",
+  /** Profile photo in /public. If it is missing, the "SA" monogram is shown instead. */
+  photo: "/profile.jpg",
   /** Used for canonical URLs and OpenGraph. Override with NEXT_PUBLIC_SITE_URL at build time. */
   siteUrl: "https://sabbir486.github.io", // TODO: paste the final deployed URL (Vercel or GitHub Pages)
   seoDescription:
@@ -122,8 +125,9 @@ export const socials: SocialLink[] = [
 
 export const navItems: NavItem[] = [
   { label: "About", href: "#about" },
-  { label: "Research", href: "#research" },
+  { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
+  { label: "Research", href: "#research" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
@@ -183,19 +187,20 @@ export const experience: ExperienceItem[] = [
   {
     role: "Research Assistant",
     organization: "Elite Research Lab",
-    period: "Current / Ongoing",
+    period: "September 2026 – Present",
+    location: "Cedarcroft Rd, Queens, NY, USA",
     current: true,
     points: [
-      "Conducting applied research in Artificial Intelligence, Machine Learning, and Data Science; designing experiments, analyzing datasets, and co-authoring scholarly manuscripts.",
+      "Conducting applied research in Artificial Intelligence, Machine Learning, and Data Science; designing experimental pipelines, analyzing datasets, and co-authoring scholarly publications.",
     ],
   },
   {
     role: "IT Executive, Intern",
     organization: "QBIX IT",
     period: "Sep 2025 – Nov 2025",
+    location: "Dhaka, Bangladesh",
     points: [
-      "Provided technical support and ensured smooth execution of internal systems and operational workflows.",
-      "Collaborated across teams to manage IT operations and maintain reliable system performance.",
+      "Provided technical support, ensured smooth execution of internal systems, and collaborated across teams to manage operational IT workflows.",
     ],
   },
 ];

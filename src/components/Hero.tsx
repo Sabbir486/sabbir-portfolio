@@ -5,6 +5,7 @@ import { ArrowRight, Award, Building2, Download, GraduationCap, MapPin } from "l
 import { profile, snapshot, socials, withBasePath } from "@/data/portfolio";
 import { SocialIcon } from "./BrandIcons";
 import { LinkOrPlaceholder } from "./LinkOrPlaceholder";
+import { ProfilePhoto } from "./ProfilePhoto";
 
 const snapshotIcons = [Building2, Award, GraduationCap, MapPin];
 
@@ -109,11 +110,12 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="min-w-0 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8"
         >
-          <div className="flex items-center justify-between gap-4">
-            <p className="font-display text-base font-bold text-fg">Research &amp; Engineering Snapshot</p>
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent font-display text-sm font-extrabold text-accent-fg">
-              {profile.initials}
-            </span>
+          <div className="flex items-center gap-5">
+            <ProfilePhoto className="size-24 sm:size-28" />
+            <div className="min-w-0">
+              <p className="font-display text-lg font-bold leading-tight text-fg">{profile.name}</p>
+              <p className="mt-1 text-sm text-muted">Research &amp; Engineering Snapshot</p>
+            </div>
           </div>
           <dl className="mt-6 divide-y divide-line">
             {snapshot.map((item, i) => {
