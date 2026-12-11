@@ -123,8 +123,8 @@ export function Research() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="research-title"
-          eyebrow="Publications & Research"
-          title="Peer-reviewed research"
+          eyebrow="Research"
+          title="Research & Publications"
           description="Applied machine learning research with reproducible, end-to-end evaluation pipelines."
         />
         <div className="space-y-6">
