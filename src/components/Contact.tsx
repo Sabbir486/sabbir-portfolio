@@ -3,9 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, CircleAlert, CircleCheckBig, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
-import { contactPurposes, profile, socials, type ContactPurpose } from "@/data/portfolio";
-import { SocialIcon } from "./BrandIcons";
-import { LinkOrPlaceholder } from "./LinkOrPlaceholder";
+import { contactPurposes, profile, type ContactPurpose } from "@/data/portfolio";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { Toast } from "./Toast";
@@ -135,22 +133,6 @@ export function Contact() {
                 {copied ? "Copied!" : "Copy Email"}
               </button>
               <Toast show={copied} message="Email address copied" />
-              <div className="mt-8 border-t border-line pt-6">
-                <p className="text-sm font-medium text-fg">Find Me Online</p>
-                <ul aria-label="Profiles" className="mt-3 flex flex-wrap gap-2">
-                  {socials.map((s) => (
-                    <li key={s.kind}>
-                      <LinkOrPlaceholder
-                        href={s.href}
-                        label={s.label}
-                        className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-bg text-muted transition hover:border-accent/50 hover:text-accent"
-                      >
-                        <SocialIcon kind={s.kind} size={18} />
-                      </LinkOrPlaceholder>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </Reveal>
 

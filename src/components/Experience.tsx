@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 import { TimelineCard } from "./TimelineCard";
 
 function Timeline({ children }: { children: ReactNode }) {
-  return <ol className="relative max-w-4xl space-y-5 border-l border-line pl-6 sm:pl-8">{children}</ol>;
+  return <ol className="relative max-w-4xl space-y-5 pl-6 before:absolute before:bottom-0 before:left-0 before:top-[30px] before:w-px before:bg-line sm:pl-8">{children}</ol>;
 }
 
 function TimelineItem({
@@ -26,9 +26,7 @@ function TimelineItem({
     <li className="relative">
       <span
         aria-hidden="true"
-        className={`absolute -left-[31px] top-6 size-3 rounded-full border-2 border-bg ring-2 sm:-left-[39px] ${
-          current ? "bg-teal ring-teal/30" : "bg-line ring-line"
-        }`}
+        className="absolute -left-[31px] top-6 size-3 rounded-full border-2 border-bg bg-teal shadow-[0_0_10px_var(--accent-2)] ring-2 ring-teal/30 sm:-left-[39px]"
       />
       <Reveal delay={delay}>
         <TimelineCard current={current} {...card} />
@@ -61,8 +59,8 @@ export function Experience() {
           {experience.map((item, i) => (
             <TimelineItem
               key={item.role + item.organization}
-              title={item.role}
-              org={item.organization}
+              title={item.organization}
+              org={item.role}
               period={item.period}
               location={item.location}
               current={item.current}

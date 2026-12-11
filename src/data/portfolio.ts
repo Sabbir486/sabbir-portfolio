@@ -51,13 +51,32 @@ export interface ExperienceItem {
   points: string[];
 }
 
+export interface EducationDetails {
+  /** Thesis / major focus, shown as a paragraph. */
+  focus?: string;
+  /** Relevant coursework, shown as tags. */
+  coursework?: string[];
+  /** Extra academic highlights, shown as a list. */
+  highlights?: string[];
+}
+
 export interface EducationItem {
-  degree: string;
   institution: string;
+  /** Accent line under the institution, e.g. "Master of Science (M.Sc.) · …". */
+  degree: string;
   period: string;
+  location: string;
+  /** Pill on the top-right of the card, e.g. "Ongoing" or "CGPA: 3.80 / 4.00". */
+  badge: string;
   current?: boolean;
-  detail?: string;
-  score?: string;
+  /** Secondary monospace line under the degree. */
+  subtitle?: string;
+  /** Footer note shown with an award icon. */
+  highlight?: string;
+  /** Optional institution logo in /public (e.g. "/logos/bracu.png"). Falls back to a graduation-cap icon. */
+  logoUrl?: string;
+  /** Content of the "Academic Details" drawer. The button is hidden when omitted. */
+  details?: EducationDetails;
 }
 
 export type ProjectCategory = "Full-Stack & Web" | "Database & Systems";
@@ -92,7 +111,7 @@ export const profile = {
   initials: "SA",
   status: "Open to AI/ML Research Collaborations & Data Science Roles",
   headline: "M.Sc. Student in CSE (Data Science) & AI/ML Research Assistant",
-  bio: "Driven by curiosity about how intelligent systems solve real-world problems, I focus on Artificial Intelligence, Machine Learning, and Deep Learning—bridging rigorous academic research with practical, scalable computational solutions.",
+  bio: "I am a Research Assistant at Elite Research Lab and an M.Sc. student in Computer Science & Engineering (Data Science) at BRAC University. I earned my B.Sc. in CSE from American International University-Bangladesh (AIUB) with a CGPA of 3.80. My research applies machine learning and deep learning to real-world data problems, with a focus on models that are accurate, interpretable and reproducible.",
   interests: [
     "Artificial Intelligence",
     "Machine Learning",
@@ -205,29 +224,56 @@ export const experience: ExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    degree: "M.Sc. in Computer Science and Engineering (Major in Data Science)",
     institution: "BRAC University",
+    degree: "Master of Science (M.Sc.) · Computer Science and Engineering",
     period: "Oct 2026 – Ongoing",
+    location: "Dhaka, Bangladesh",
+    badge: "Ongoing",
     current: true,
-    detail: "Faculty of Science and Technology",
+    subtitle: "Major: Data Science | Faculty of Science and Technology",
+    logoUrl: undefined, // TODO: e.g. "/logos/bracu.png"
+    details: {
+      focus:
+        "Focus on Machine Learning, Deep Learning, Statistical Modeling, and Data Science research.",
+    },
   },
   {
-    degree: "B.Sc. in Computer Science & Engineering (CSE)",
     institution: "American International University-Bangladesh (AIUB)",
+    degree: "Bachelor of Science (B.Sc.) · Computer Science & Engineering",
     period: "Jan 2022 – Apr 2026",
-    score: "CGPA: 3.80 / 4.00",
+    location: "Dhaka, Bangladesh",
+    badge: "CGPA: 3.80 / 4.00",
+    subtitle: "Faculty of Science and Technology",
+    highlight: "Graduated with 3.80 / 4.00 CGPA",
+    logoUrl: undefined, // TODO: e.g. "/logos/aiub.png"
+    details: {
+      coursework: [
+        "Algorithms",
+        "Data Structures",
+        "Artificial Intelligence",
+        "Database Management Systems",
+        "Software Engineering",
+        "Operating Systems",
+      ],
+    },
   },
   {
-    degree: "Higher Secondary Certificate (HSC), Science",
     institution: "Government Science College",
+    degree: "Higher Secondary Certificate (HSC) · Science Group",
     period: "Jun 2018 – Jun 2020",
-    score: "GPA: 5.00 / 5.00",
+    location: "Dhaka, Bangladesh",
+    badge: "GPA: 5.00 / 5.00",
+    highlight: "Achieved GPA 5.00 / 5.00",
+    logoUrl: undefined, // TODO: e.g. "/logos/gsc.png"
   },
   {
-    degree: "Secondary School Certificate (SSC), Science",
     institution: "Dhaka Shiksha Board Laboratory School and College",
+    degree: "Secondary School Certificate (SSC) · Science Group",
     period: "Jan 2016 – Mar 2018",
-    score: "GPA: 5.00 / 5.00",
+    location: "Dhaka, Bangladesh",
+    badge: "GPA: 5.00 / 5.00",
+    highlight: "Achieved GPA 5.00 / 5.00",
+    logoUrl: undefined, // TODO: e.g. "/logos/dsblsc.png"
   },
 ];
 
