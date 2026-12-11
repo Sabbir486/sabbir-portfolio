@@ -117,7 +117,7 @@ export function Hero() {
             <ProfilePhoto className="size-24 sm:size-28" />
             <div className="min-w-0">
               <p className="font-display text-lg font-bold leading-tight text-fg">{profile.name}</p>
-              <p className="mt-1 text-sm text-muted">Research &amp; Engineering Snapshot</p>
+              <p className="mt-1 text-sm text-muted">Artificial Intelligence - Machine Learning - Deep Learning</p>
             </div>
           </div>
           <dl className="mt-6 divide-y divide-line">
