@@ -17,8 +17,8 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="projects-title"
-          eyebrow="Featured Projects"
-          title="Software & data engineering work"
+          eyebrow="Projects"
+          title="Featured Projects"
           description="Full-stack applications and database systems, built with clean architecture and production-minded UI."
         />
 

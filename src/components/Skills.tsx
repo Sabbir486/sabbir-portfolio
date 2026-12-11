@@ -14,7 +14,7 @@ export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 border-y border-line bg-surface/50 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading id="skills-title" eyebrow="Technical Skills" title="Tools I research and build with" />
+        <SectionHeading id="skills-title" eyebrow="Skills" title="Technical Skills" />
         <div className="grid gap-5 sm:grid-cols-2">
           {skills.map((group, i) => {
             const Icon = icons[group.icon];

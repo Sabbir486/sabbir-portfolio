@@ -3,7 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, CircleAlert, CircleCheckBig, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
-import { contactPurposes, profile, type ContactPurpose } from "@/data/portfolio";
+import { contactPurposes, profile, socials, type ContactPurpose } from "@/data/portfolio";
+import { SocialIcon } from "./BrandIcons";
+import { LinkOrPlaceholder } from "./LinkOrPlaceholder";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { Toast } from "./Toast";
@@ -93,14 +95,14 @@ export function Contact() {
         <SectionHeading
           id="contact-title"
           eyebrow="Contact"
-          title="Let’s work together"
+          title="Get In Touch"
           description="Open to research collaborations, graduate research opportunities, and AI/ML or data science roles."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <Reveal className="min-w-0">
             <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-              <h3 className="font-display text-lg font-bold text-fg">Direct contact</h3>
+              <h3 className="font-display text-lg font-bold text-fg">Direct Contact</h3>
               <dl className="mt-6 space-y-5">
                 {details.map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-4">
@@ -133,6 +135,22 @@ export function Contact() {
                 {copied ? "Copied!" : "Copy Email"}
               </button>
               <Toast show={copied} message="Email address copied" />
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="text-sm font-medium text-fg">Find Me Online</p>
+                <ul aria-label="Profiles" className="mt-3 flex flex-wrap gap-2">
+                  {socials.map((s) => (
+                    <li key={s.kind}>
+                      <LinkOrPlaceholder
+                        href={s.href}
+                        label={s.label}
+                        className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-bg text-muted transition hover:border-accent/50 hover:text-accent"
+                      >
+                        <SocialIcon kind={s.kind} size={18} />
+                      </LinkOrPlaceholder>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </Reveal>
 

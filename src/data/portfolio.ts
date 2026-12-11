@@ -115,12 +115,10 @@ export const profile = {
 } as const;
 
 export const socials: SocialLink[] = [
-  { kind: "github", label: "GitHub", href: "https://github.com/sabbir486" },
+  { kind: "github", label: "GitHub", href: "https://github.com/Sabbir486" },
+  { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/sabbir-ahmed-a442b6301/" },
+  { kind: "scholar", label: "Google Scholar", href: "https://scholar.google.com/citations?user=0aQ4i3kAAAAJ&hl=en" },
   { kind: "email", label: "Email", href: `mailto:${profile.email}` },
-  // TODO: paste your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/<handle>"
-  { kind: "linkedin", label: "LinkedIn", href: "#TODO-linkedin" },
-  // TODO: paste your Google Scholar profile URL, e.g. "https://scholar.google.com/citations?user=<id>"
-  { kind: "scholar", label: "Google Scholar", href: "#TODO-scholar" },
 ];
 
 export const navItems: NavItem[] = [
@@ -246,7 +244,7 @@ export const projects: Project[] = [
       "Full-stack web application for airport operations featuring separate Admin and Customer portals. Designed the UI/UX in Figma and developed the complete Customer-facing module using MVC architecture.",
     highlights: ["UI/UX design in Figma", "Owned the Customer portal (MVC)"],
     tech: ["JavaScript", "PHP", "MVC", "HTML5", "CSS3", "Figma"],
-    githubUrl: "https://github.com/sabbir486", // TODO-repo: paste the exact repository URL
+    githubUrl: "https://github.com/Sabbir486", // TODO-repo: paste the exact repository URL
     demoUrl: "#TODO-demo", // TODO: paste the live demo URL
   },
   {
@@ -256,7 +254,7 @@ export const projects: Project[] = [
       "Responsive video-streaming web interface built with component-based architecture, dynamic client-side state management, category filtering, and reusable UI components.",
     highlights: ["Component-based architecture", "Client-side state & filtering"],
     tech: ["JavaScript", "Tailwind CSS", "HTML5", "CSS3"],
-    githubUrl: "https://github.com/sabbir486", // TODO-repo: paste the exact repository URL
+    githubUrl: "https://github.com/Sabbir486", // TODO-repo: paste the exact repository URL
     demoUrl: "#TODO-demo", // TODO: paste the live demo URL
   },
   {
@@ -266,7 +264,7 @@ export const projects: Project[] = [
       "Relational database architecture for an e-commerce platform. Engineered the Entity-Relationship (ER) diagram, applied database normalization, and wrote optimized SQL queries.",
     highlights: ["ER modelling & normalization", "Optimized SQL queries"],
     tech: ["Oracle Database", "SQL", "DBMS", "ER-Diagram", "Normalization"],
-    githubUrl: "https://github.com/sabbir486", // TODO-repo: paste the exact repository URL
+    githubUrl: "https://github.com/Sabbir486", // TODO-repo: paste the exact repository URL
   },
 ];
 

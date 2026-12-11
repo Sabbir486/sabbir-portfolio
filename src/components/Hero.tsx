@@ -32,6 +32,9 @@ export function Hero() {
           variants={{ show: { transition: { staggerChildren: 0.08 } } }}
           className="min-w-0"
         >
+          <motion.p variants={fadeUp} className="mb-4 font-mono text-sm font-medium tracking-wide text-accent">
+            About Me
+          </motion.p>
           <motion.p
             variants={fadeUp}
             className="inline-flex max-w-full items-center gap-2 rounded-full border border-teal/30 bg-teal/10 px-3.5 py-1.5 text-xs font-medium text-teal-text sm:text-sm"

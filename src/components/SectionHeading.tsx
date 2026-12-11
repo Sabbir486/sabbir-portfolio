@@ -10,7 +10,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps) {
   return (
     <Reveal className="mb-10 max-w-2xl sm:mb-12">
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+      <p className="font-mono text-sm font-medium tracking-wide text-accent">
         {eyebrow}
       </p>
       <h2
