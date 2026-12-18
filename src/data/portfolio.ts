@@ -79,7 +79,7 @@ export interface EducationItem {
   details?: EducationDetails;
 }
 
-export type ProjectCategory = "Full-Stack & Web" | "Database & Systems";
+export type ProjectCategory = "AI/ML & Data Science" | "Full-Stack & Web" | "Database & Systems";
 
 export interface Project {
   title: string;
@@ -97,6 +97,20 @@ export interface SkillGroup {
   title: string;
   icon: SkillIcon;
   items: string[];
+}
+
+export type AchievementCategory = "Award" | "Certification" | "Competition";
+
+export interface Achievement {
+  title: string;
+  issuer: string;
+  /** Free-form display date, e.g. "March 2025". */
+  date: string;
+  category: AchievementCategory;
+  /** Keep to 1–2 short lines. */
+  description: string;
+  /** Link to the certificate or award page. Leave undefined to hide the link. */
+  credentialUrl?: string;
 }
 
 export type ContactPurpose =
@@ -147,6 +161,7 @@ export const navItems: NavItem[] = [
   { label: "Research", href: "#research" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -279,10 +294,20 @@ export const education: EducationItem[] = [
 
 /* ───────────────────────────── Projects ───────────────────────────── */
 
-export const projectCategories = ["All", "Full-Stack & Web", "Database & Systems"] as const;
+export const projectCategories = ["All", "AI/ML & Data Science", "Full-Stack & Web", "Database & Systems"] as const;
 export type ProjectFilter = (typeof projectCategories)[number];
 
 export const projects: Project[] = [
+  {
+    title: "Mental Health Score Predictor",
+    category: "AI/ML & Data Science",
+    description:
+      "Predicts a student's mental health score from social media use, sleep, study and stress habits. A scikit-learn model served through a FastAPI web app.",
+    highlights: ["Random Forest regression pipeline", "FastAPI prediction API, deployed live"],
+    tech: ["Python", "Scikit-learn", "Pandas", "FastAPI", "Jupyter", "JavaScript"],
+    githubUrl: "https://github.com/Sabbir486/DS_Mental_Health_Score",
+    demoUrl: "https://project-mental-health-score.onrender.com/",
+  },
   {
     title: "Airport Management System",
     category: "Full-Stack & Web",
@@ -336,6 +361,31 @@ export const skills: SkillGroup[] = [
     title: "Research & Developer Tools",
     icon: "wrench",
     items: ["LaTeX", "Git", "GitHub", "Jupyter Notebook", "Visual Studio", "Figma"],
+  },
+];
+
+/* ───────────────────────────── Achievements ───────────────────────────── */
+
+// TODO: Replace these placeholder entries with your real achievements.
+// Add as many as you like; the grid lays them out two per row on desktop.
+export const achievements: Achievement[] = [
+  {
+    title: "Data Science with Python", // TODO: exact certificate name
+    issuer: "Certificate Issuer", // TODO: e.g. Coursera / IBM / Cisco Networking Academy
+    date: "2025", // TODO: month and year issued
+    category: "Certification",
+    description:
+      "Hands-on certification covering data wrangling with Pandas, exploratory analysis and core machine learning workflows in Python.", // TODO: adjust to match the course
+    credentialUrl: undefined, // TODO: paste the certificate / credential verification URL
+  },
+  {
+    title: "Research Award", // TODO: exact award or achievement name
+    issuer: "Awarding Institution", // TODO: e.g. BRAC University / conference name
+    date: "2025", // TODO: month and year
+    category: "Award",
+    description:
+      "Recognition for research in deep learning and computer vision.", // TODO: one or two lines on what it was awarded for
+    credentialUrl: undefined, // TODO: paste the award announcement or certificate URL
   },
 ];
 

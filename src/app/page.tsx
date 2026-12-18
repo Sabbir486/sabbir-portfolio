@@ -1,3 +1,4 @@
+import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Education, Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
         <Research />
         <Projects />
         <Skills />
+        <Achievements />
         <Contact />
       </main>
       <Footer />

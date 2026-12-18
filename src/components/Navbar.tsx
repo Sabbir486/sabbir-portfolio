@@ -70,18 +70,18 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 md:px-4 lg:px-6"
       >
         <a href="#top" className="flex min-h-11 min-w-11 items-center gap-2.5 rounded-lg" aria-label={`${profile.name} — back to top`}>
           <span className="flex size-9 items-center justify-center rounded-lg bg-accent font-display text-sm font-extrabold tracking-tight text-accent-fg">
             {profile.initials}
           </span>
-          <span className="font-display text-base font-bold tracking-tight text-fg md:hidden lg:inline">
+          <span className="font-display text-base font-bold tracking-tight text-fg md:hidden xl:inline">
             {profile.name}
           </span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 md:flex">
+        <ul className="hidden items-center md:flex lg:gap-0.5">
           {navItems.map((item) => {
             const isActive = active === item.href;
             return (
@@ -89,7 +89,7 @@ export function Navbar() {
                 <a
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative inline-flex min-h-11 items-center rounded-lg px-2.5 text-sm font-medium transition-colors lg:px-3 ${
+                  className={`relative inline-flex min-h-11 items-center rounded-lg px-1.5 text-[13px] font-medium transition-colors lg:px-3 lg:text-sm ${
                     isActive ? "text-accent" : "text-muted hover:text-fg"
                   }`}
                 >
@@ -97,7 +97,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-2.5 -bottom-px h-0.5 rounded-full bg-accent lg:inset-x-3"
+                      className="absolute inset-x-1.5 -bottom-px h-0.5 rounded-full bg-accent lg:inset-x-3"
                     />
                   )}
                 </a>
@@ -111,11 +111,11 @@ export function Navbar() {
           <a
             href={cvHref}
             download
-            className="hidden min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-fg shadow-sm transition hover:opacity-90 md:inline-flex"
+            title="Download CV"
+            className="hidden min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl bg-accent text-sm font-semibold text-accent-fg shadow-sm transition hover:opacity-90 md:inline-flex lg:px-4"
           >
             <Download size={16} aria-hidden="true" />
-            <span className="lg:hidden">CV</span>
-            <span className="hidden lg:inline">Download CV</span>
+            <span className="sr-only lg:not-sr-only">Download CV</span>
           </a>
           <button
             type="button"

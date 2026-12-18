@@ -18,22 +18,25 @@ function usePrefersReducedMotion() {
   return useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED_QUERY).matches, () => false);
 }
 
-/** Node box: 44px tall, offset 20px from the top of its row → centre at 42px. */
-const NODE_CENTER = 42;
+/** Node box: 44px tall, flush with the top of its card → centre at 22px. */
+const NODE_CENTER = 22;
 
 function NodeBox({ item, active }: { item: EducationItem; active: boolean }) {
-  const tint = item.current ? "border-teal/50 bg-teal/10 text-teal" : "border-accent/50 bg-accent/10 text-accent";
+  // Opaque surface underneath so the track never shows through the translucent tint.
+  const tint = item.current
+    ? "border-teal/50 text-teal before:bg-teal/10"
+    : "border-accent/50 text-accent before:bg-accent/10";
   return (
     <div
       aria-hidden="true"
-      className={`relative z-10 mt-5 flex size-11 items-center justify-center overflow-hidden rounded-xl border shadow-card transition-colors duration-300 ${
-        active ? tint : "border-line bg-surface text-muted"
+      className={`relative z-10 flex size-11 items-center justify-center self-start overflow-hidden rounded-xl border bg-surface shadow-card transition-colors duration-300 before:absolute before:inset-0 before:transition-colors before:duration-300 ${
+        active ? tint : "border-line text-muted"
       }`}
     >
       {item.logoUrl ? (
-        <Image src={withBasePath(item.logoUrl)} alt="" width={28} height={28} className="size-7 object-contain" />
+        <Image src={withBasePath(item.logoUrl)} alt="" width={28} height={28} className="relative size-7 object-contain" />
       ) : (
-        <GraduationCap size={20} />
+        <GraduationCap size={20} className="relative" />
       )}
     </div>
   );
@@ -181,10 +184,12 @@ export function EducationTimeline() {
   const measure = useCallback(() => {
     const list = listRef.current;
     if (!list) return;
-    const ys = Array.from(list.children, (li) => (li as HTMLElement).offsetTop + NODE_CENTER);
-    nodesRef.current = ys;
-    startY.set(ys[0] ?? 0);
-    endY.set(ys[ys.length - 1] ?? 0);
+    const items = Array.from(list.children) as HTMLElement[];
+    const last = items[items.length - 1];
+    nodesRef.current = items.map((li) => li.offsetTop + NODE_CENTER);
+    // Track runs from the top of the first node box to the bottom edge of the last card.
+    startY.set(items[0]?.offsetTop ?? 0);
+    endY.set(last ? last.offsetTop + last.offsetHeight : 0);
     listHeight.set(list.offsetHeight);
     setMeasured(true);
   }, [startY, endY, listHeight]);
