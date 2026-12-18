@@ -9,7 +9,8 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 const getSnapshot = () => document.documentElement.classList.contains("dark");
-const getServerSnapshot = () => false;
+/** Matches the prerendered HTML, which defaults to dark (see layout.tsx). */
+const getServerSnapshot = () => true;
 
 /** Current theme, kept in sync with the `dark` class on <html> (shared by every switcher). */
 export function useIsDark() {
@@ -42,12 +43,12 @@ export function ThemeToggle() {
   );
 }
 
-/** Segmented Light / Dark pill (used in the footer). */
+/** Segmented Dark / Light pill (used in the footer). Dark is the primary theme. */
 export function ThemeSwitch() {
   const isDark = useIsDark();
   const options = [
-    { dark: false, label: "Light", Icon: Sun },
     { dark: true, label: "Dark", Icon: Moon },
+    { dark: false, label: "Light", Icon: Sun },
   ];
   return (
     <div role="group" aria-label="Colour theme" className="inline-flex rounded-xl border border-line bg-bg p-1">

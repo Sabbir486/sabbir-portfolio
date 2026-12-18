@@ -69,14 +69,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
-  ],
+  // Dark is the default theme, so the browser UI matches it.
+  themeColor: "#0B1120",
 };
 
-/** Applies a saved theme before first paint to avoid a light→dark flash. Light is the default. */
-const themeScript = `(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();`;
+/**
+ * Dark is the default: <html> is prerendered with the `dark` class, so there is never a flash
+ * of light mode. This runs before first paint and only switches to light if the visitor chose it.
+ */
+const themeScript = `(function(){try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.remove('dark')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -84,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
+      className={`dark ${jakarta.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
