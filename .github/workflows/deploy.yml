@@ -21,8 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
+          # Node 22 LTS (Node 20 reached end-of-life in April 2026; Next.js 16 needs >= 20.9).
           node-version: 22
           cache: npm
+      - uses: actions/configure-pages@v5
       - run: npm ci
       - name: Build static export
         env:

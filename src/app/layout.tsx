@@ -24,6 +24,16 @@ const jetbrains = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || profile.siteUrl;
 const title = `${profile.name} — AI/ML Research & Data Science`;
+/**
+ * Social preview image (public/og.png). An absolute URL is used on purpose: Next.js would add the
+ * GitHub Pages base path to an app/opengraph-image file a second time, since siteUrl already has it.
+ */
+const ogImage = {
+  url: `${siteUrl.replace(/\/$/, "")}/og.png`,
+  width: 1200,
+  height: 630,
+  alt: `${profile.name} — AI/ML Research & Data Science portfolio`,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,11 +67,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     firstName: "Sabbir",
     lastName: "Ahmed",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description: profile.seoDescription,
+    images: [ogImage],
   },
   robots: { index: true, follow: true },
 };

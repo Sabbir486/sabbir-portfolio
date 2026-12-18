@@ -153,7 +153,7 @@ export const profile = {
   /** Profile photo in /public. If it is missing, the "SA" monogram is shown instead. */
   photo: "/profile.jpg",
   /** Used for canonical URLs and OpenGraph. Override with NEXT_PUBLIC_SITE_URL at build time. */
-  siteUrl: "https://sabbir486.github.io", // TODO: paste the final deployed URL (Vercel or GitHub Pages)
+  siteUrl: "https://sabbir486.github.io/sabbir-portfolio", // GitHub Pages URL (the deploy workflow also sets this)
   seoDescription:
     "Sabbir Ahmed — M.Sc. student in CSE (Data Science) at BRAC University and AI/ML Research Assistant at Elite Research Lab. IEEE IATMSI 2025 author working on machine learning, deep learning and data science.",
 } as const;
