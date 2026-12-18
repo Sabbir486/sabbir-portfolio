@@ -99,17 +99,28 @@ export interface SkillGroup {
   items: string[];
 }
 
-export type AchievementCategory = "Award" | "Certification" | "Competition";
+export type AchievementCategory =
+  | "Publication"
+  | "Award"
+  | "Competition"
+  | "Certification"
+  | "Internship";
 
 export interface Achievement {
   title: string;
   issuer: string;
-  /** Free-form display date, e.g. "March 2025". */
+  /** Free-form display date, e.g. "12 Jun 2022". */
   date: string;
   category: AchievementCategory;
-  /** Keep to 1–2 short lines. */
+  /** Keep to 1–2 short sentences. */
   description: string;
-  /** Link to the certificate or award page. Leave undefined to hide the link. */
+  /** Shown as a small "ID: …" pill when set. */
+  certificateId?: string;
+  /**
+   * Certificate file under /public (e.g. "/certificates/file.pdf") or a full URL.
+   * Spaces and other special characters are encoded automatically.
+   * Leave undefined to hide the "View Certificate" button.
+   */
   credentialUrl?: string;
 }
 
@@ -366,26 +377,63 @@ export const skills: SkillGroup[] = [
 
 /* ───────────────────────────── Achievements ───────────────────────────── */
 
-// TODO: Replace these placeholder entries with your real achievements.
-// Add as many as you like; the grid lays them out two per row on desktop.
+// Certificate files live in public/certificates/. Order here is the display order.
 export const achievements: Achievement[] = [
   {
-    title: "Data Science with Python", // TODO: exact certificate name
-    issuer: "Certificate Issuer", // TODO: e.g. Coursera / IBM / Cisco Networking Academy
-    date: "2025", // TODO: month and year issued
-    category: "Certification",
+    title: "Certificate of Authorship & Acceptance — IEEE IATMSI-2025",
+    category: "Publication",
+    issuer: "IEEE MP Section & ABV-IIITM Gwalior, India",
+    date: "6–8 March 2025",
     description:
-      "Hands-on certification covering data wrangling with Pandas, exploratory analysis and core machine learning workflows in Python.", // TODO: adjust to match the course
-    credentialUrl: undefined, // TODO: paste the certificate / credential verification URL
+      'Paper titled "Machine Learning Models for Predicting Olympic Medal Outcomes" accepted and presented at the 3rd IEEE International Conference on Interdisciplinary Approaches in Technology and Management for Social Innovation (IEEE IATMSI-2025).',
+    credentialUrl: "/certificates/1308 (Authors_Track 5).pdf",
   },
   {
-    title: "Research Award", // TODO: exact award or achievement name
-    issuer: "Awarding Institution", // TODO: e.g. BRAC University / conference name
-    date: "2025", // TODO: month and year
-    category: "Award",
+    title: "Inter University Research Proposal & Datathon 2026",
+    category: "Competition",
+    issuer: "Research & Publication Unit, CSE — University of Asia Pacific (UAP)",
+    date: "2026",
     description:
-      "Recognition for research in deep learning and computer vision.", // TODO: one or two lines on what it was awarded for
-    credentialUrl: undefined, // TODO: paste the award announcement or certificate URL
+      "Certificate of Achievement awarded for participating in the Inter University Research Proposal & Datathon 2026 organized by the Department of Computer Science and Engineering, UAP.",
+    credentialUrl: "/certificates/UAP_Certificate.jpeg",
+  },
+  {
+    title: "IT Essentials — Certificate of Course Completion",
+    category: "Certification",
+    issuer: "Cisco Networking Academy (via AIUB)",
+    date: "12 Jun 2022",
+    description:
+      "Completed hands-on training in PC hardware, operating systems (Windows, Linux, macOS, mobile), LAN/Internet/cloud configuration, troubleshooting, preventive maintenance, and basic network security.",
+    credentialUrl: "/certificates/Cisco-IT Essential-certificate.pdf",
+  },
+  {
+    title: "Data Science Fundamentals",
+    category: "Certification",
+    issuer: "Ostad",
+    date: "2025", // TODO: add the exact month if you like
+    certificateId: "C22075",
+    description:
+      "Certificate of Completion for successfully completing the Data Science Fundamentals course.",
+    credentialUrl: "/certificates/Sabbir Ahmed-Data Science Foundations 1-C22075.pdf",
+  },
+  {
+    title: "Fundamentals of Python for Web Development",
+    category: "Certification",
+    issuer: "Ostad",
+    date: "2025", // TODO: add the exact month if you like
+    certificateId: "C12228",
+    description:
+      "Certificate of Completion for successfully completing the Fundamentals of Python for Web Development course.",
+    credentialUrl: "/certificates/Ostad-python web fundamentals 1-C12228.pdf",
+  },
+  {
+    title: "Certificate of Internship — IT Executive",
+    category: "Internship",
+    issuer: "QBIX IT",
+    date: "30 August – 30 November 2025",
+    description:
+      "Completed internship as an IT Executive at QBIX IT, contributing to internal IT operations, technical support, and cross-team workflows.",
+    credentialUrl: "/certificates/Internship_Certificate.pdf",
   },
 ];
 
