@@ -76,6 +76,7 @@ function PublicationCard({ pub }: { pub: Publication }) {
           </button>
           <LinkOrPlaceholder
             href={pub.paperUrl}
+            label={`View paper: ${pub.title} (opens in a new tab)`}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-fg transition hover:border-accent/50 hover:text-accent"
           >
             <ExternalLink size={16} aria-hidden="true" />
@@ -119,7 +120,7 @@ function PublicationCard({ pub }: { pub: Publication }) {
 
 export function Research() {
   return (
-    <section id="research" aria-labelledby="research-title" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="research" aria-labelledby="research-title" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="research-title"

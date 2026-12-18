@@ -60,7 +60,7 @@ export function Projects() {
     "inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-fg shadow-card transition hover:border-accent hover:bg-accent hover:text-accent-fg disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-muted disabled:opacity-40 disabled:shadow-none";
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="projects" aria-labelledby="projects-title" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="projects-title"

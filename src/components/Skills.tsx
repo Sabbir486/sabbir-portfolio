@@ -12,7 +12,7 @@ const icons: Record<SkillIcon, LucideIcon> = {
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 border-y border-line bg-surface/50 py-20 sm:py-24">
+    <section id="skills" aria-labelledby="skills-title" className="border-y border-line bg-surface/50 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="skills-title" eyebrow="Skills" title="Technical Skills" />
         <div className="grid gap-5 sm:grid-cols-2">

@@ -60,7 +60,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="scroll-mt-20 border-y border-line bg-surface/50 py-20 sm:py-24"
+      className="border-y border-line bg-surface/50 py-12 md:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="education-title" eyebrow="Education" title="Academic Qualification" />
@@ -72,7 +72,7 @@ export function Education() {
 
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="experience" aria-labelledby="experience-title" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="experience-title" eyebrow="Experience" title="Industry Experience" />
         <Timeline>

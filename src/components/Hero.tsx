@@ -25,7 +25,7 @@ export function Hero() {
         aria-hidden="true"
         className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
       />
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-28 lg:pt-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-10 sm:px-6 sm:pt-12 md:pb-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pt-16">
         <motion.div
           initial="hidden"
           animate="show"

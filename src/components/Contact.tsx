@@ -35,7 +35,7 @@ function buildMailto(v: FormState) {
 }
 
 const inputBase =
-  "mt-1.5 block w-full rounded-xl border bg-bg px-3.5 py-3 text-base text-fg placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 sm:text-sm";
+  "mt-1.5 block w-full rounded-xl border bg-bg px-3.5 py-2.5 text-base text-fg placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 sm:py-2 sm:text-sm";
 
 export function Contact() {
   const { copied, copy } = useCopy();
@@ -88,7 +88,7 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="contact-title"
@@ -97,14 +97,14 @@ export function Contact() {
           description="Open to research collaborations, graduate research opportunities, and AI/ML or data science roles."
         />
 
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
           <Reveal className="min-w-0">
-            <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-card md:p-6">
               <h3 className="font-display text-lg font-bold text-fg">Direct Contact</h3>
-              <dl className="mt-6 space-y-5">
+              <dl className="mt-4 space-y-2.5">
                 {details.map(({ icon: Icon, label, value, href }) => (
-                  <div key={label} className="flex items-start gap-4">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <div key={label} className="flex items-center gap-3 sm:gap-3.5">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent sm:size-10">
                       <Icon size={18} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -125,7 +125,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={() => copy(profile.email)}
-                className={`mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition sm:w-auto ${
+                className={`mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition sm:w-auto sm:self-start lg:mt-auto ${
                   copied ? "bg-teal text-white dark:text-slate-950" : "border border-line bg-bg text-fg hover:border-accent/50 hover:text-accent"
                 }`}
               >
@@ -137,7 +137,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.08} className="min-w-0">
-            <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-card md:p-6">
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
                   <motion.div
@@ -146,7 +146,7 @@ export function Contact() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     role="status"
-                    className="flex min-h-[22rem] flex-col items-center justify-center text-center"
+                    className="flex min-h-[19rem] flex-col items-center justify-center text-center"
                   >
                     <span className="flex size-14 items-center justify-center rounded-full bg-teal/10 text-teal">
                       <CircleCheckBig size={28} aria-hidden="true" />
@@ -176,7 +176,7 @@ export function Contact() {
                     onSubmit={onSubmit}
                     noValidate
                     aria-label="Contact form"
-                    className="grid gap-5 sm:grid-cols-2"
+                    className="grid gap-3.5 sm:grid-cols-2"
                   >
                     <div>
                       <label htmlFor={`${uid}-name`} className="text-sm font-medium text-fg">Name</label>
@@ -198,12 +198,12 @@ export function Contact() {
                     </div>
                     <div className="sm:col-span-2">
                       <label htmlFor={`${uid}-message`} className="text-sm font-medium text-fg">Message</label>
-                      <textarea {...fieldProps("message")} rows={5} value={values.message} onChange={(e) => set("message", e.target.value)} placeholder="Tell me about the project, role or idea…" className={`${inputBase} resize-y ${border("message")}`} />
+                      <textarea {...fieldProps("message")} rows={3} value={values.message} onChange={(e) => set("message", e.target.value)} placeholder="Tell me about the project, role or idea…" className={`${inputBase} resize-y ${border("message")}`} />
                       {errorText("message")}
                     </div>
-                    <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                       <p className="text-xs text-muted">Opens your email app with the message pre-filled.</p>
-                      <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-semibold text-accent-fg shadow-sm transition hover:opacity-90">
+                      <button type="submit" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-fg shadow-sm transition hover:opacity-90">
                         <Send size={16} aria-hidden="true" />
                         Send Message
                       </button>

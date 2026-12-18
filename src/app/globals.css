@@ -54,7 +54,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem; /* sticky navbar height (h-16); sections bring their own top padding */
   -webkit-text-size-adjust: 100%;
 }
 

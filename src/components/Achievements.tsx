@@ -27,7 +27,7 @@ function credentialHref(url: string) {
 
 export function Achievements() {
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="achievements" aria-labelledby="achievements-title" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="achievements-title" eyebrow="Honors & Certifications" title="Achievements" />
         <ul className="grid gap-5 md:grid-cols-2">

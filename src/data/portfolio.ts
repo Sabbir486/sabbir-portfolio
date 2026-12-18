@@ -165,6 +165,30 @@ export const socials: SocialLink[] = [
   { kind: "email", label: "Email", href: `mailto:${profile.email}` },
 ];
 
+/* ───────────────────────────── Footer ───────────────────────────── */
+
+export const footer = {
+  tagline:
+    "M.Sc. in CSE (Data Science) student at BRAC University & Research Assistant at Elite Research Lab. Building interpretable ML systems and scalable software.",
+  explore: [
+    { label: "About", href: "#about" },
+    { label: "Education", href: "#education" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
+    { label: "Achievements", href: "#achievements" },
+    { label: "Contact", href: "#contact" },
+  ] satisfies NavItem[],
+  work: [
+    { label: "Publications", href: "#research" },
+    { label: "Featured Projects", href: "#projects" },
+    { label: "Download CV", href: profile.cvPath, download: true },
+    { label: "GitHub Profile", href: "https://github.com/Sabbir486" },
+  ] as { label: string; href: string; download?: boolean }[],
+  availability: "Open to AI/ML Research & Roles",
+  specialties: ["AI & Machine Learning", "Data Science", "Software Engineering"],
+  copyrightYear: 2026,
+};
+
 export const navItems: NavItem[] = [
   { label: "About", href: "#about" },
   { label: "Education", href: "#education" },
@@ -208,8 +232,9 @@ export const publications: Publication[] = [
     summary:
       "Designed an end-to-end evaluation pipeline analyzing 128 years of historical Olympic records (1896–2024), implementing and benchmarking 13 supervised machine learning models with feature extraction and hyperparameter tuning.",
     impact: ["128 Years Olympic Dataset (1896–2024)", "13 Benchmarked ML Models"],
-    // TODO: paste the IEEE Xplore / DOI link of the paper
-    paperUrl: "#TODO-paper-url",
+    // Google Scholar entry; swap for the IEEE Xplore / DOI link if you prefer.
+    paperUrl:
+      "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=0aQ4i3kAAAAJ&citation_for_view=0aQ4i3kAAAAJ:u5HHmVD_uO8C",
     // TODO: add `doi = {...}` once the DOI is available
     bibtex: `@inproceedings{sayeed2025olympic,
   author    = {Sayeed, Raiyan and Hassan, Mohammed Tanvir and Rahman, Md Naimur and Zaman, Faiza Binte and Ahmed, Sabbir and Miah, Md Saef Ullah},
